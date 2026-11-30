@@ -28,15 +28,13 @@ function Login() {
         console.log("Login Data:", logindata);
 
         if (
+            bharath nk
             registerdata &&
             logindata.username.trim() === registerdata.name &&
             logindata.password === registerdata.password
         ) {
             alert("Login Success!");
-
-            navigate("/dashboard", {
-                state: registerdata
-            });
+            navigate(/dashbord)
 
         } else {
             alert("Invalid Credentials");
