@@ -4,7 +4,7 @@ import Login from './pages/login';
 import Projects from './pages/project';
 import Tasks from './pages/tasks';
 import Team from './pages/team';
-import Settings from './pages/settings';
+import Settings from './pages/Settings';
 import Dashboard from './pages/Dashboard';
 import Clients from './pages/Clients';
 import Calender from './pages/Calender';
@@ -21,8 +21,6 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
-        {/* User Routes */}
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<Dashboard />} />

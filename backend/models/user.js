@@ -1,27 +1,28 @@
 const mongoose = require("mongoose");
+
 const userSchema = new mongoose.Schema({
     name: {
         type: String,
-        required: [true, "Name is required"],
-        minlength: [3, "Name must contain 3 letters"]
+        required: true,
+        minlength: [3, "Name should be minimum of 3 char"]
     },
     email: {
         type: String,
-        unique:true,
-        lowercase:true,
-        required: [true, "Email is required"],
-        },
-    
-    password: {
-        type: String,
-        required: [true, "Password is required"],
-        minlength: [8, "Password must have 8 characters"]
-    },
+        required: [true, "email is required"],
+        unique: true,
+        lowercase: true,
+        trim: true
 
+    },
+    password:{
+        type: String,
+        required: true,
+        minlength: 8
+    },
     age: {
         type: Number,
-        required: [true, "Age is required"],
-        min: [18, "Age must be minimum 18"]
+        min: 18,
+        required: true
     }
 })
 
