@@ -2,7 +2,7 @@ const User = require("../models/user")
 const bcrypt = require("bcrypt")
 const JWT = require("jsonwebtoken")
 
-const registerUser = async (req, res) => {
+const registerUser = async (req, res,next) => {
     try {
         const { name, email, password, age } = req.body
 
@@ -56,16 +56,11 @@ const registerUser = async (req, res) => {
             data: error.message
         });
     }
-
-    return res.status(500).json({
-        success: false,
-        message: "Registration failed",
-        data: error.message
-    });
+next(error);
 }
 }
 
-const loginuser = async (req, res) => {
+const loginuser = async (req, res,next) => {
     try {
         const { email, password } = req.body;
         const user = await User.findOne({ email });
@@ -111,8 +106,8 @@ const loginuser = async (req, res) => {
             }
         });
 
-    } catch (error) {
-    next (error)
+    } catch(error){
+        next(error);
     }
 }
 
