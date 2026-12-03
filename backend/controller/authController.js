@@ -112,12 +112,8 @@ const loginuser = async (req, res) => {
         });
 
     } catch (error) {
-    return res.status(500).json({
-        success: false,
-        message: "Login failed",
-        data: error.message
-    });
-}
+    next (error)
+    }
 }
 
 module.exports = { registerUser, loginuser};

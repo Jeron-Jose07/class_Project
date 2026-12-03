@@ -1,21 +1,56 @@
-const express = require("express")
-const router = express.Router();
+const jwt = require("jsonwebtoken")
+const User = require("../models/user")
 
-const { getusers, getuserbyid } = require("../controller/userController");
+const authmiddleware = async (req, res, next) => {
+    try{
+        
+    //auth header
+    const authheader = req.headers.authorization;
 
-const authmiddleware = require("../middleware/authmiddleware");
-const authorizedrole = require("../middleware/rolemiddleware");
+    //checking header
+    if(!authheader || !authheader.startsWith("Bearer")){
+        return res.status(400).json({
+            success: false,
+            message: "Access denied, Token required"
+        });
+    }
 
+    const token = authheader.split(" ")[1]
 
-router.get("/getUsers",
-    authmiddleware,
-    authorizedrole("admin"),
-    getusers
-);
+    const decoded = jwt.verify(
+        token,
+        process.env.JWT_SECRET
+    )
 
-router.get("/getuserbyid",
-    authmiddleware,
-    getuserbyid
-);
+    const user = await User.findById(decoded.id).select("_id role")
 
-module.exports = router;
+    if(!user){
+        return res.status(400).json({
+            success: false,
+            message: "User account not found"
+        })
+    }
+
+    req.user = {
+        id: user._id,
+        role: user.role
+    }
+
+    next();
+
+    }catch(error){
+        if(error.name ==="TokenExpiredError" || error.name === "JsonWebTokenError"){
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or Expired Toked"
+            })
+        }
+        return res.status(500).json({
+            success: false,
+            message: "Authentication failed"
+        })
+    }
+
+}
+
+module.exports = authmiddleware
