@@ -9,7 +9,7 @@ connectDB()
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 
-const app = express()
+const app = express() 
 
 const allowedorigins = [
     "http://localhost:5173"

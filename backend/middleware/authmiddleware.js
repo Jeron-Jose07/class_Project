@@ -7,7 +7,7 @@ const authmiddleware = async (req, res, next) => {
     //auth header
     const authheader = req.headers.authorization;
 
-    //checking header
+    //checking header.......
     if(!authheader || !authheader.startsWith("Bearer")){
         return res.status(400).json({
             success: false,
