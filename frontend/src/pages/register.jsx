@@ -16,6 +16,7 @@ function Register() {
         console.log(data);
 
         try {
+            //Frontend form data-va backend-ku send pannirukkaru 2 lines 
             const response = await API.post("/api/users/register", data);
             console.log("Backend response:", response.data);
 
@@ -35,13 +36,17 @@ function Register() {
     return (
         <>
         <div className="min-h-screen  bg-green-100 flex justify-center items-center">
-        <form onSubmit={handleSubmit(onSubmit1)} className="bg-white p-8 rounded-lg shadow-lg w-96">  
+        <form onSubmit={handleSubmit(onSubmit1)} className="bg-white p-8 rounded-lg shadow-lg w-96">
+            
              <h1 className="text-2xl font-bold text-center mb-6">Register</h1>
+            
             <label className="block mb-2 font-medium">Name</label>
             <div className="flex items-center gap-2 mb-4">
             <input className="w-full border p-2 rounded" placeholder="Enter your name" type="text" {...register("name")} />
             <p>{errors.name?.message}</p>
             </div>
+
+
             <label className="block mb-2 font-medium">Email</label>
             <div className="flex items-center gap-2 mb-4">
             <input className="w-full border p-2 rounded" placeholder="Enter your name" type="email" {...register("email")} />

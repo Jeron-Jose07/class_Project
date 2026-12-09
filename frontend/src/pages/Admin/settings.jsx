@@ -1,9 +1,7 @@
-function settings() {
-    return ( 
-        <div>
-            <h1>settings</h1>
-        </div>
-     );
+function AdminSettings() {
+    return (
+        <div>Settings</div>
+      );
 }
 
-export default settings;
+export default AdminSettings;
