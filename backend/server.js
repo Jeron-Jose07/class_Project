@@ -17,6 +17,7 @@ const app = express()
 
 const allowedorigins = [
     "http://localhost:5173",
+    "https://class-project-cfqv.vercel.app"
 
 ]
 
