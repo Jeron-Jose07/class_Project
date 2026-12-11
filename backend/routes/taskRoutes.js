@@ -1,21 +1,19 @@
 const express = require("express");
 const router = express.Router();
 
-const {
-    addTask,
-    getTasks,
-    updateTask,
-    deleteTask
-} = require("../controller/taskController");
+const {addTask,getTasks,getTasksByProject,getTaskById,updateTask,deleteTask} = require("../controller/taskController");
 
 const authmiddleware = require("../middleware/authmiddleware");
+const authorizedrole = require("../middleware/authorizedrole");
 
-router.post("/add", authmiddleware, addTask);
+router.use(authmiddleware);
+router.use(authorizedrole("admin"));
 
-router.get("/all", authmiddleware, getTasks);
-
-router.put("/update/:id", authmiddleware, updateTask);
-
-router.delete("/delete/:id", authmiddleware, deleteTask);
+router.post("/add", addTask);
+router.get("/all", getTasks);
+router.get("/project/:projectId", getTasksByProject);
+router.get("/:id", getTaskById);
+router.put("/update/:id", updateTask);
+router.delete("/delete/:id", deleteTask);
 
 module.exports = router;

@@ -1,30 +1,18 @@
 const express = require("express");
-
 const router = express.Router();
 
-const {
-  addProject,
-  getProjects,
-  getProjectById,
-  updateProject,
-  deleteProject,
-} = require("../controller/projectController");
+const {addProject,getProjects,getProjectById,updateProject,deleteProject} = require("../controller/projectController");
 
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/authorizedrole");
 
-// Authentication required
 router.use(authmiddleware);
+router.use(authorizedrole("admin"));
 
-// Admin only
-router.post("/add", authorizedrole("admin"), addProject);
-
-router.get("/all", authorizedrole("admin"), getProjects);
-
-router.get("/:id", authorizedrole("admin"), getProjectById);
-
-router.put("/update/:id", authorizedrole("admin"), updateProject);
-
-router.delete("/delete/:id", authorizedrole("admin"), deleteProject);
+router.post("/add", addProject);
+router.get("/all", getProjects);
+router.get("/:id", getProjectById);
+router.put("/update/:id", updateProject);
+router.delete("/delete/:id", deleteProject);
 
 module.exports = router;
