@@ -16,7 +16,7 @@ function Register() {
         console.log(data);
 
         try {
-            //Frontend form data-va backend-ku send pannirukkaru 2 lines 
+ 
             const response = await API.post("/api/users/register", data);
             console.log("Backend response:", response.data);
 

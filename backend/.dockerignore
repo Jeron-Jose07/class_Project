@@ -1,0 +1,7 @@
+npm_debug.log
+npm_debug.log
+.env
+.git
+.gitignore
+DockerFile
+.dockerignore
